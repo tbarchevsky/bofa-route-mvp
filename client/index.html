@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БОФА-анализ маршрутов</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --good: #065f46;
+      --good-bg: #d1fae5;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1250px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--card); border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 28px rgba(15,23,42,.06); }
+    h1,h2,h3 { margin-top: 0; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    label { display:block; font-size:14px; margin-bottom:6px; font-weight:600; }
+    input,select,button { width:100%; padding:11px 12px; border-radius:12px; border:1px solid #d1d5db; font-size:14px; }
+    button { cursor:pointer; font-weight:700; background:white; }
+    button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+    .actions button { width:auto; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--accent-soft); font-size:12px; font-weight:700; }
+    .pill-good { background:var(--good-bg); color:var(--good); }
+    .pill-warn { background:var(--warn-bg); color:var(--warn); }
+    .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .direction-btn { border:1px solid #cbd5e1; background:white; padding:8px 12px; border-radius:999px; cursor:pointer; font-size:13px; }
+    .best { border:2px solid #bfdbfe; background:linear-gradient(180deg,#fff 0%,#eff6ff 100%); }
+    .score { font-size:28px; font-weight:800; color:var(--accent); }
+    .kpis { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top:14px; }
+    .kpi { border:1px solid var(--line); border-radius:14px; padding:12px; background:#fff; }
+    .kpi .label { color:var(--muted); font-size:12px; margin-bottom:6px; }
+    .kpi .value { font-weight:800; font-size:18px; }
+    .notice { padding:12px 14px; border-radius:12px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; min-width:980px; }
+    th,td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f8fafc; position:sticky; top:0; }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:14px; }
+    .small { font-size:12px; color:var(--muted); }
+    .bar { width:100%; height:8px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin-top:6px; }
+    .bar > span { display:block; height:100%; background:var(--accent); }
+    .compare-grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .compare-card { border:1px solid var(--line); border-radius:14px; padding:14px; background:#fff; }
+    .section-hidden { display:none; }
+    .suggest-wrap { position: relative; }
+    .suggest-box {
+      position:absolute; top:100%; left:0; right:0; z-index:20;
+      background:white; border:1px solid var(--line); border-radius:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,.08); margin-top:6px; overflow:hidden;
+    }
+    .suggest-item { padding:10px 12px; cursor:pointer; border-bottom:1px solid var(--line); }
+    .suggest-item:last-child { border-bottom:none; }
+    .suggest-item:hover { background:#f8fafc; }
+    @media (max-width:700px) {
+      .container { padding:14px; }
+      .actions button { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>БОФА-анализ маршрутов</h1>
+      <p class="muted">Сравнение маршрутов по стоимости, времени, безопасности и количеству пересадок.</p>
+    </div>
+
+    <div class="card">
+      <h2>Поиск маршрутов</h2>
+      <div class="grid grid-2">
+        <div class="suggest-wrap">
+          <label for="from">Откуда</label>
+          <input id="from" value="Санкт-Петербург" autocomplete="off" />
+          <div id="from-suggest" class="suggest-box section-hidden"></div>
+        </div>
+        <div class="suggest-wrap">
+          <label for="to">Куда</label>
+          <input id="to" value="Сухум" autocomplete="off" />
+          <div id="to-suggest" class="suggest-box section-hidden"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="searchRoutes()">Найти маршруты</button>
+        <button onclick="loadExample()">Загрузить пример</button>
+        <button onclick="resetForm()">Сбросить</button>
+        <button onclick="exportJSON()">Скачать JSON</button>
+        <button onclick="exportCSV()">Скачать CSV</button>
+      </div>
+
+      <div style="margin-top:16px;">
+        <h3>Доступные demo-направления</h3>
+        <div id="demo-directions" class="row"></div>
+      </div>
+
+      <div id="error-box"></div>
+    </div>
+
+    <div class="card">
+      <h2>Дополнительное время пользователя</h2>
+      <div class="grid grid-2">
+        <div><label>До аэропорта, минут</label><input id="airport-access" type="number" value="60" /></div>
+        <div><label>В аэропорту, минут</label><input id="airport-inside" type="number" value="90" /></div>
+        <div><label>До вокзала/автовокзала, минут</label><input id="station-access" type="number" value="40" /></div>
+        <div><label>На вокзале/автовокзале, минут</label><input id="station-inside" type="number" value="30" /></div>
+      </div>
+      <p class="small">Эти значения учитываются в live-эвристических маршрутах и позволяют приблизить расчёт под реальный сценарий пользователя.</p>
+    </div>
+
+    <div class="card">
+      <h2>Веса критериев</h2>
+      <div class="grid grid-2">
+        <div><label>Стоимость</label><input id="w-cost" type="number" step="0.1" value="0.4" /></div>
+        <div><label>Время</label><input id="w-time" type="number" step="0.1" value="0.3" /></div>
+        <div><label>Безопасность</label><input id="w-safety" type="number" step="0.1" value="0.2" /></div>
+        <div><label>Пересадки</label><input id="w-transfers" type="number" step="0.1" value="0.1" /></div>
+      </div>
+      <div style="margin-top:16px;">
+        <label for="method">Метод расчёта</label>
+        <select id="method">
+          <option value="numeric">БОФА по реальным значениям</option>
+          <option value="ranked">Ранговый БОФА</option>
+        </select>
+      </div>
+      <p class="small" id="weights-preview"></p>
+    </div>
+
+    <div class="card">
+      <h2>Фильтры</h2>
+      <div class="grid grid-3">
+        <div><label for="max-cost">Не дороже, ₽</label><input id="max-cost" type="number" placeholder="Например, 10000" /></div>
+        <div><label for="max-time">Не дольше, часов</label><input id="max-time" type="number" step="0.1" placeholder="Например, 30" /></div>
+        <div>
+          <label for="transport-filter">Тип транспорта</label>
+          <select id="transport-filter">
+            <option value="">Любой</option>
+            <option value="plane">Самолёт</option>
+            <option value="train">Поезд</option>
+            <option value="bus">Автобус</option>
+            <option value="car">Автомобиль</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px;">
+        <label class="row"><input id="no-transfers" type="checkbox" style="width:auto;" /> Только без пересадок</label>
+        <label class="row"><input id="exclude-low-safety" type="checkbox" style="width:auto;" /> Исключить низкую безопасность</label>
+        <button onclick="applyFilters()" style="width:auto;">Применить фильтры</button>
+      </div>
+    </div>
+
+    <div class="card" id="providers-block">
+      <h2>Статус источников</h2>
+      <div id="providers"></div>
+    </div>
+
+    <div class="card best section-hidden" id="best-route"></div>
+    <div class="card section-hidden" id="explanation"></div>
+    <div class="card section-hidden" id="comparison"></div>
+    <div class="card section-hidden" id="results"></div>
+  </div>
+
+  <script>
+    let latestData = null;
+    let filteredRoutes = [];
+    let suggestTimers = {};
+
+    async function loadProviders() {
+      const res = await fetch('/api/providers');
+      const data = await res.json();
+      document.getElementById('providers').innerHTML = data.providers
+        .map(p => `<div class="row" style="margin-bottom:8px;"><span>${p.name}</span><span class="pill ${p.mode === 'live' ? 'pill-good' : 'pill-warn'}">${p.mode}</span></div>`)
+        .join('');
+    }
+
+    async function loadDemoDirections() {
+      const res = await fetch('/api/demo-directions');
+      const data = await res.json();
+      document.getElementById('demo-directions').innerHTML = data.directions
+        .map(d => `<button class="direction-btn" onclick="setDirection('${escapeQuotes(d.from)}','${escapeQuotes(d.to)}')">${d.from} → ${d.to}</button>`)
+        .join('');
+    }
+
+    function escapeQuotes(value) { return String(value).replace(/'/g, "\\'"); }
+
+    function setDirection(from, to) {
+      document.getElementById('from').value = from;
+      document.getElementById('to').value = to;
+      hideSuggest('from');
+      hideSuggest('to');
+      clearError();
+    }
+
+    function getWeights() {
+      return {
+        cost: Number(document.getElementById('w-cost').value),
+        time: Number(document.getElementById('w-time').value),
+        safety: Number(document.getElementById('w-safety').value),
+        transfers: Number(document.getElementById('w-transfers').value)
+      };
+    }
+
+    function getAccess() {
+      return {
+        airportAccessMinutes: Number(document.getElementById('airport-access').value) || 0,
+        airportInsideMinutes: Number(document.getElementById('airport-inside').value) || 0,
+        stationAccessMinutes: Number(document.getElementById('station-access').value) || 0,
+        stationInsideMinutes: Number(document.getElementById('station-inside').value) || 0
+      };
+    }
+
+    function showWeightsPreview(normalized) {
+      document.getElementById('weights-preview').textContent =
+        `Нормализованные веса: стоимость ${normalized.cost.toFixed(2)}, время ${normalized.time.toFixed(2)}, безопасность ${normalized.safety.toFixed(2)}, пересадки ${normalized.transfers.toFixed(2)}.`;
+    }
+
+    function clearError() { document.getElementById('error-box').innerHTML = ''; }
+
+    function showError(message, directions = []) {
+      const extra = directions.length ? `<div style="margin-top:10px;" class="small">Поддерживаемые demo-направления: ${directions.map(d => `${d.from} → ${d.to}`).join(', ')}</div>` : '';
+      document.getElementById('error-box').innerHTML = `<div class="notice">${message}${extra}</div>`;
+    }
+
+    async function searchRoutes() {
+      clearError();
+
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const method = document.getElementById('method').value;
+      const rawWeights = getWeights();
+      const access = getAccess();
+
+      const res = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to, method, rawWeights, access })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        latestData = null;
+        filteredRoutes = [];
+        hideResults();
+        showError(data.error || 'Ошибка поиска маршрутов', data.availableDirections || []);
+        return;
+      }
+
+      latestData = data;
+      filteredRoutes = [...data.routes];
+      showWeightsPreview(data.weights);
+      renderAll();
+    }
+
+    function hideResults() {
+      ['best-route', 'explanation', 'comparison', 'results'].forEach(id => {
+        document.getElementById(id).classList.add('section-hidden');
+      });
+    }
+
+    function renderAll() {
+      if (!latestData) return;
+      if (!filteredRoutes.length) {
+        hideResults();
+        showError('После применения фильтров не осталось маршрутов.');
+        return;
+      }
+      const best = filteredRoutes[0];
+      renderBestRoute(best);
+      renderExplanation(best, filteredRoutes);
+      renderComparison(filteredRoutes.slice(0, 3));
+      renderTable(filteredRoutes);
+    }
+
+    function transportLabel(chain) {
+      const map = { plane: 'самолёт', train: 'поезд', bus: 'автобус', car: 'автомобиль' };
+      return chain.map(item => map[item] || item).join(' → ');
+    }
+
+    function safetyBadge(label) {
+      if (label === 'Очень высокая' || label === 'Высокая') return `<span class="pill pill-good">${label}</span>`;
+      if (label === 'Низкая') return `<span class="pill pill-warn">${label}</span>`;
+      return `<span class="pill">${label}</span>`;
+    }
+
+    function renderBestRoute(route) {
+      const el = document.getElementById('best-route');
+      el.classList.remove('section-hidden');
+      el.innerHTML = `
+        <h2>Лучший маршрут</h2>
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <div>
+            <h3 style="margin-bottom:8px;">${route.title}</h3>
+            <div class="muted">${transportLabel(route.transportChain)}</div>
+          </div>
+          <div class="score">${route.totalScore}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Стоимость</div><div class="value">${route.totalCostRub.toLocaleString('ru-RU')} ₽</div></div>
+          <div class="kpi"><div class="label">Время</div><div class="value">${route.totalTimeHours} ч</div></div>
+          <div class="kpi"><div class="label">Безопасность</div><div class="value">${route.safetyLabel}</div></div>
+          <div class="kpi"><div class="label">Пересадки</div><div class="value">${route.transfers}</div></div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="small">Источник данных</div>
+          <div><span class="pill ${route.source.includes('live') ? 'pill-good' : 'pill-warn'}">${route.source}</span></div>
+          ${route.notes ? `<p class="small" style="margin-top:8px;">${route.notes}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function renderExplanation(best, routes) {
+      const el = document.getElementById('explanation');
+      el.classList.remove('section-hidden');
+
+      const strengths = [];
+      const weaknesses = [];
+      const minCost = Math.min(...routes.map(r => r.totalCostRub));
+      const minTime = Math.min(...routes.map(r => r.totalTimeHours));
+      const maxSafety = Math.max(...routes.map(r => r.safetyScore));
+      const minTransfers = Math.min(...routes.map(r => r.transfers));
+
+      if (best.totalCostRub === minCost) strengths.push('одна из лучших цен');
+      else weaknesses.push('не самая низкая стоимость');
+      if (best.totalTimeHours === minTime) strengths.push('лучшее время в пути');
+      else weaknesses.push('время не минимальное');
+      if (best.safetyScore === maxSafety) strengths.push('максимальная оценка безопасности');
+      else weaknesses.push('безопасность не максимальная');
+      if (best.transfers === minTransfers) strengths.push('минимум пересадок');
+      else weaknesses.push('есть более удобные варианты по пересадкам');
+
+      el.innerHTML = `
+        <h2>Почему этот маршрут лучший</h2>
+        <p><strong>${best.title}</strong> занял первое место, потому что по совокупной BOFA-оценке он лучше всего соответствует текущим весам критериев.</p>
+        <p><strong>Сильные стороны:</strong> ${strengths.length ? strengths.join(', ') : 'сбалансированные показатели'}.</p>
+        <p><strong>Слабые стороны:</strong> ${weaknesses.length ? weaknesses.join(', ') : 'явных слабых сторон нет'}.</p>
+      `;
+    }
+
+    function renderComparison(routes) {
+      const el = document.getElementById('comparison');
+      el.classList.remove('section-hidden');
+      el.innerHTML = `
+        <h2>Сравнение топ-3 маршрутов</h2>
+        <div class="compare-grid">
+          ${routes.map(route => `
+            <div class="compare-card">
+              <div class="small">Место ${route.rank}</div>
+              <h3>${route.title}</h3>
+              <div class="small">${transportLabel(route.transportChain)}</div>
+              <p><strong>Балл:</strong> ${route.totalScore}</p>
+              <p><strong>Стоимость:</strong> ${route.totalCostRub.toLocaleString('ru-RU')} ₽</p>
+              <p><strong>Время:</strong> ${route.totalTimeHours} ч</p>
+              <p><strong>Безопасность:</strong> ${route.safetyLabel}</p>
+              <p><strong>Пересадки:</strong> ${route.transfers}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function scoreBar(value) {
+      return `<div class="bar"><span style="width:${Math.max(0, Math.min(100, value * 100))}%"></span></div>`;
+    }
+
+    function renderTable(routes) {
+      const el = document.getElementById('results');
+      el.classList.remove('section-hidden');
+      el.innerHTML = `
+        <h2>Все маршруты</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Место</th>
+                <th>Маршрут</th>
+                <th>Транспорт</th>
+                <th>Стоимость</th>
+                <th>Время</th>
+                <th>Безопасность</th>
+                <th>Пересадки</th>
+                <th>Оценка по критериям</th>
+                <th>Итоговый балл</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${routes.map(r => `
+                <tr>
+                  <td><strong>${r.rank}</strong></td>
+                  <td>
+                    <strong>${r.title}</strong>
+                    <div class="small">Источник: ${r.source}</div>
+                    ${r.notes ? `<div class="small">${r.notes}</div>` : ''}
+                  </td>
+                  <td>${transportLabel(r.transportChain)}</td>
+                  <td>${r.totalCostRub.toLocaleString('ru-RU')} ₽</td>
+                  <td>${r.totalTimeHours} ч</td>
+                  <td>${safetyBadge(r.safetyLabel)}</td>
+                  <td>${r.transfers}</td>
+                  <td>
+                    <div class="small">Стоимость: ${r.costScore}</div>${scoreBar(r.costScore)}
+                    <div class="small">Время: ${r.timeScore}</div>${scoreBar(r.timeScore)}
+                    <div class="small">Безопасность: ${r.safetyCriterionScore}</div>${scoreBar(r.safetyCriterionScore)}
+                    <div class="small">Пересадки: ${r.transferScore}</div>${scoreBar(r.transferScore)}
+                  </td>
+                  <td><strong>${r.totalScore}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function applyFilters() {
+      if (!latestData) return alert('Сначала выполните поиск.');
+
+      const maxCost = Number(document.getElementById('max-cost').value) || Infinity;
+      const maxTime = Number(document.getElementById('max-time').value) || Infinity;
+      const transport = document.getElementById('transport-filter').value;
+      const noTransfers = document.getElementById('no-transfers').checked;
+      const excludeLowSafety = document.getElementById('exclude-low-safety').checked;
+
+      filteredRoutes = latestData.routes.filter(route => {
+        if (route.totalCostRub > maxCost) return false;
+        if (route.totalTimeHours > maxTime) return false;
+        if (transport && !route.transportChain.includes(transport)) return false;
+        if (noTransfers && route.transfers !== 0) return false;
+        if (excludeLowSafety && route.safetyScore <= 1) return false;
+        return true;
+      });
+
+      clearError();
+      renderAll();
+    }
+
+    function loadExample() {
+      document.getElementById('from').value = 'Санкт-Петербург';
+      document.getElementById('to').value = 'Сухум';
+      searchRoutes();
+    }
+
+    function resetForm() {
+      document.getElementById('from').value = '';
+      document.getElementById('to').value = '';
+      document.getElementById('max-cost').value = '';
+      document.getElementById('max-time').value = '';
+      document.getElementById('transport-filter').value = '';
+      document.getElementById('no-transfers').checked = false;
+      document.getElementById('exclude-low-safety').checked = false;
+      latestData = null;
+      filteredRoutes = [];
+      clearError();
+      hideResults();
+      hideSuggest('from');
+      hideSuggest('to');
+    }
+
+    function exportJSON() {
+      if (!latestData) return alert('Сначала выполните поиск.');
+      downloadFile('routes.json', JSON.stringify(filteredRoutes, null, 2), 'application/json');
+    }
+
+    function exportCSV() {
+      if (!latestData || !filteredRoutes.length) return alert('Сначала выполните поиск.');
+      const rows = [
+        ['rank','title','transport','cost','time','safety','transfers','score'],
+        ...filteredRoutes.map(r => [r.rank, r.title, transportLabel(r.transportChain), r.totalCostRub, r.totalTimeHours, r.safetyLabel, r.transfers, r.totalScore])
+      ];
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile('routes.csv', csv, 'text/csv;charset=utf-8;');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function hideSuggest(field) {
+      document.getElementById(`${field}-suggest`).classList.add('section-hidden');
+      document.getElementById(`${field}-suggest`).innerHTML = '';
+    }
+
+    function renderSuggest(field, suggestions) {
+      const box = document.getElementById(`${field}-suggest`);
+      if (!suggestions.length) return hideSuggest(field);
+
+      box.innerHTML = suggestions.map(item => `
+        <div class="suggest-item" onclick="pickSuggest('${field}','${escapeQuotes(item.title)}')">
+          <div>${item.title}</div>
+          ${item.subtitle ? `<div class="small">${item.subtitle}</div>` : ''}
+        </div>
+      `).join('');
+      box.classList.remove('section-hidden');
+    }
+
+    function pickSuggest(field, value) {
+      document.getElementById(field).value = value;
+      hideSuggest(field);
+    }
+
+    async function requestSuggest(field) {
+      const value = document.getElementById(field).value.trim();
+      if (value.length < 2) return hideSuggest(field);
+
+      const res = await fetch(`/api/suggest?q=${encodeURIComponent(value)}`);
+      const data = await res.json();
+      renderSuggest(field, data.suggestions || []);
+    }
+
+    function bindSuggest(field) {
+      const input = document.getElementById(field);
+      input.addEventListener('input', () => {
+        clearTimeout(suggestTimers[field]);
+        suggestTimers[field] = setTimeout(() => requestSuggest(field), 250);
+      });
+      input.addEventListener('blur', () => {
+        setTimeout(() => hideSuggest(field), 150);
+      });
+      input.addEventListener('focus', () => {
+        if (input.value.trim().length >= 2) requestSuggest(field);
+      });
+    }
+
+    loadProviders();
+    
+    bindSuggest('from');
+    bindSuggest('to');
+    hideResults();
+  </script>
+</body>
+</html>
