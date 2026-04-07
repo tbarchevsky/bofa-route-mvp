@@ -79,6 +79,37 @@ function estimateBusCost(distanceKm) {
   return Math.round(distanceKm * 2.1);
 }
 
+function cityHasAny(city, variants) {
+  const value = normalizeCity(city).toLowerCase();
+  return variants.map(v => v.toLowerCase()).includes(value);
+}
+
+function getTransportRules(from, to) {
+  const rules = {
+    allowCar: true,
+    allowTrain: true,
+    allowBus: true,
+    allowPlaneHeuristic: true
+  };
+
+  const touchesKaliningrad =
+    cityHasAny(from, ['Калининград']) || cityHasAny(to, ['Калининград']);
+
+  if (touchesKaliningrad) {
+    rules.allowTrain = false;
+    rules.allowBus = false;
+  }
+
+  const touchesSukhum =
+    cityHasAny(from, ['Сухум', 'Сухуми']) || cityHasAny(to, ['Сухум', 'Сухуми']);
+
+  if (touchesSukhum) {
+    rules.allowTrain = false;
+  }
+
+  return rules;
+}
+
 export async function getCitySuggestions(query) {
   if (!query || query.trim().length < 2) return [];
 
@@ -111,8 +142,11 @@ export async function getGroundRoutes(from, to, options = {}) {
   const railBase = buildBase(straightKm, 85, 1.12);
   const busBase = buildBase(straightKm, 62, 1.16);
 
-  const routes = [
-    {
+  const rules = getTransportRules(from, to);
+  const routes = [];
+
+  if (rules.allowCar) {
+    routes.push({
       id: 'live-car-route',
       title: 'Автомобильный маршрут (live геокодинг)',
       source: 'live-yandex',
@@ -124,8 +158,11 @@ export async function getGroundRoutes(from, to, options = {}) {
       safetyLabel: 'Средняя',
       safetyScore: 3,
       notes: `Маршрут рассчитан на основе live-геокодинга городов: ${fromCoords.address} → ${toCoords.address}.`
-    },
-    {
+    });
+  }
+
+  if (rules.allowTrain) {
+    routes.push({
       id: 'live-rail-like-route',
       title: 'Маршрут через вокзал',
       source: 'live-yandex-heuristic',
@@ -137,8 +174,11 @@ export async function getGroundRoutes(from, to, options = {}) {
       safetyLabel: 'Высокая',
       safetyScore: 4,
       notes: 'Эвристический live-вариант: учитывает подъезд до вокзала и время в вокзале.'
-    },
-    {
+    });
+  }
+
+  if (rules.allowBus) {
+    routes.push({
       id: 'live-bus-like-route',
       title: 'Маршрут через автовокзал',
       source: 'live-yandex-heuristic',
@@ -150,8 +190,11 @@ export async function getGroundRoutes(from, to, options = {}) {
       safetyLabel: 'Средняя',
       safetyScore: 3,
       notes: 'Эвристический live-вариант: учитывает подъезд до автовокзала и время в терминале.'
-    },
-    {
+    });
+  }
+
+  if (rules.allowPlaneHeuristic) {
+    routes.push({
       id: 'live-flight-access-route',
       title: 'Подъезд к аэропорту + перелётная логика',
       source: 'live-yandex-heuristic',
@@ -163,8 +206,8 @@ export async function getGroundRoutes(from, to, options = {}) {
       safetyLabel: 'Очень высокая',
       safetyScore: 5,
       notes: 'Эвристический live-вариант: учитывает подъезд до аэропорта и время в аэропорту; это не live-билет, а приближённая модель до подключения flight API.'
-    }
-  ];
+    });
+  }
 
   return routes;
 }

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О проекте — BOFA Logistics</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    h1, h2 { margin-top: 0; }
+    p {
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .back {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+    }
+    ul {
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <a class="back" href="/">← Вернуться к сервису</a>
+    </div>
+
+    <div class="card">
+      <h1>О проекте BOFA Logistics</h1>
+      <p class="muted">Информационная страница проекта</p>
+      <p>
+        BOFA Logistics — это учебный аналитический веб-проект для сравнения маршрутов
+        между городами по методике BOFA с учётом стоимости, времени в пути,
+        безопасности и количества пересадок.
+      </p>
+      <p>
+        Система объединяет несколько типов данных: наземные маршруты, эвристические
+        транспортные сценарии и авиаданные, после чего рассчитывает интегральную
+        оценку и помогает сравнивать варианты перемещения.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Академическая информация</h2>
+      <p><strong>Автор работы:</strong> Тимофей Барчевский</p>
+      <p><strong>Организация:</strong> Санкт-Петербургский государственный университет</p>
+      <p><strong>Подразделение:</strong> кафедра мировой экономики</p>
+    </div>
+
+    <div class="card">
+      <h2>Назначение проекта</h2>
+      <ul>
+        <li>сравнение транспортных альтернатив по единой методике;</li>
+        <li>демонстрация подхода к многокритериальному анализу маршрутов;</li>
+        <li>визуализация пользовательских и внешних транспортных данных;</li>
+        <li>поддержка учебной и исследовательской работы.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Ограничения</h2>
+      <p>
+        Часть маршрутов формируется на основе внешних API и эвристических моделей.
+        Поэтому отдельные результаты могут носить оценочный характер и использоваться
+        прежде всего для аналитического сравнения, а не как окончательное предложение
+        к покупке билета.
+      </p>
+      <p>
+        Ж/д-данные в текущей версии проекта ограничены расписанием и ссылочными сценариями,
+        поэтому не являются полноценным real-time поиском билетов.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

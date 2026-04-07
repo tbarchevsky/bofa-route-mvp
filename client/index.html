@@ -64,6 +64,25 @@
     .suggest-item { padding:10px 12px; cursor:pointer; border-bottom:1px solid var(--line); }
     .suggest-item:last-child { border-bottom:none; }
     .suggest-item:hover { background:#f8fafc; }
+
+    .about-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      text-decoration: none;
+      background: #111827;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .about-fab:hover {
+      opacity: .92;
+    }
+
     @media (max-width:700px) {
       .container { padding:14px; }
       .actions button { width:100%; }
@@ -94,15 +113,13 @@
 
       <div class="actions">
         <button class="primary" onclick="searchRoutes()">Найти маршруты</button>
-        <button onclick="loadExample()">Загрузить пример</button>
         <button onclick="resetForm()">Сбросить</button>
         <button onclick="exportJSON()">Скачать JSON</button>
         <button onclick="exportCSV()">Скачать CSV</button>
       </div>
 
       <div style="margin-top:16px;">
-        <h3>Доступные demo-направления</h3>
-        <div id="demo-directions" class="row"></div>
+<div id="demo-directions" class="row"></div>
       </div>
 
       <div id="error-box"></div>
@@ -316,6 +333,7 @@
           <div class="small">Источник данных</div>
           <div><span class="pill ${route.source.includes('live') ? 'pill-good' : 'pill-warn'}">${route.source}</span></div>
           ${route.notes ? `<p class="small" style="margin-top:8px;">${route.notes}</p>` : ''}
+${route.bookingUrl ? `<p style="margin-top:10px;"><a href="${route.bookingUrl}" target="_blank" rel="noopener noreferrer">Проверить расписание</a></p>` : ''}
         </div>
       `;
     }
@@ -402,6 +420,7 @@
                     <strong>${r.title}</strong>
                     <div class="small">Источник: ${r.source}</div>
                     ${r.notes ? `<div class="small">${r.notes}</div>` : ''}
+${r.bookingUrl ? `<div class="small" style="margin-top:6px;"><a href="${r.bookingUrl}" target="_blank" rel="noopener noreferrer">Проверить расписание</a></div>` : ''}
                   </td>
                   <td>${transportLabel(r.transportChain)}</td>
                   <td>${r.totalCostRub.toLocaleString('ru-RU')} ₽</td>
@@ -443,12 +462,6 @@
 
       clearError();
       renderAll();
-    }
-
-    function loadExample() {
-      document.getElementById('from').value = 'Санкт-Петербург';
-      document.getElementById('to').value = 'Сухум';
-      searchRoutes();
     }
 
     function resetForm() {
@@ -544,5 +557,6 @@
     bindSuggest('to');
     hideResults();
   </script>
+  <a class="about-fab" href="/about.html">О проекте</a>
 </body>
 </html>

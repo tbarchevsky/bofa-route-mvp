@@ -1,3 +1,4 @@
+import { getRailRoutes } from './providers/railProvider.js';
 import { Router } from 'express';
 import { getDemoRoutes } from './providers/demoProvider.js';
 import { getGroundRoutes, getCitySuggestions } from './providers/groundProvider.js';
@@ -23,7 +24,7 @@ router.get('/providers', (req, res) => {
       { name: 'Наземные маршруты Yandex', mode: hasYandex ? 'live' : 'demo' },
       { name: 'Подсказки городов', mode: hasYandex ? 'live' : 'demo' },
       { name: 'Авиаданные Travelpayouts', mode: hasTravelpayouts ? 'live' : 'demo' },
-      { name: 'Ж/д маршруты', mode: 'demo' }
+      { name: 'Ж/д маршруты Tutu', mode: 'live' }
     ]
   });
 });
@@ -79,7 +80,12 @@ router.post('/search', async (req, res) => {
   } catch (err) {
     console.log('Flight provider unavailable:', err.message);
   }
-
+  try {
+    const railRoutes = await getRailRoutes(from, to, access);
+    routes.push(...railRoutes);
+  } catch (err) {
+    console.log('Rail provider unavailable:', err.message);
+  }
   const demoRoutes = getDemoRoutes(from, to, date);
   routes.push(...demoRoutes);
 

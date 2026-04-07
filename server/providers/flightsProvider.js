@@ -2,31 +2,27 @@ const API_TOKEN = process.env.TRAVELPAYOUTS_API_TOKEN;
 
 function iataFromCity(city) {
   const map = {
-    'Москва': 'MOW',
-    'Санкт-Петербург': 'LED',
-    'Сочи': 'AER',
-    'Казань': 'KZN',
-    'Екатеринбург': 'SVX',
-    'Новосибирск': 'OVB',
-    'Краснодар': 'KRR',
-    'Минеральные Воды': 'MRV',
-    'Калининград': 'KGD',
-    'Самара': 'KUF',
-    'Уфа': 'UFA',
-    'Тюмень': 'TJM'
+    'москва': 'MOW',
+    'санкт-петербург': 'LED',
+    'сочи': 'AER',
+    'казань': 'KZN',
+    'екатеринбург': 'SVX',
+    'новосибирск': 'OVB',
+    'краснодар': 'KRR',
+    'минеральные воды': 'MRV',
+    'калининград': 'KGD',
+    'самара': 'KUF',
+    'уфа': 'UFA',
+    'тюмень': 'TJM'
   };
-  return map[String(city || '').trim()] || null;
+
+  const key = String(city || '').trim().toLowerCase();
+  return map[key] || null;
 }
 
 function tomorrowISO() {
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-function addDaysISO(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
@@ -66,17 +62,17 @@ export async function getFlightRoutes(from, to) {
     return [];
   }
 
-  const dateFrom = tomorrowISO();
-  const dateTo = addDaysISO(60);
+  const departureDate = tomorrowISO();
 
   const url = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
   url.searchParams.set('origin', fromCode);
   url.searchParams.set('destination', toCode);
-  url.searchParams.set('departure_at', `${dateFrom}:${dateTo}`);
+  url.searchParams.set('departure_at', departureDate);
   url.searchParams.set('currency', 'rub');
   url.searchParams.set('sorting', 'price');
-  url.searchParams.set('limit', '5');
+  url.searchParams.set('limit', '30');
   url.searchParams.set('one_way', 'true');
+  url.searchParams.set('direct', 'false');
   url.searchParams.set('token', API_TOKEN);
 
   const res = await fetch(url);
