@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getDemoRoutes } from './providers/demoProvider.js';
 import { getGroundRoutes, getCitySuggestions } from './providers/groundProvider.js';
+import { getFlightRoutes } from './providers/flightsProvider.js';
 import { calculateBofa } from './services/bofa.js';
 import { normalizeWeights } from './services/normalize.js';
 
@@ -15,11 +16,13 @@ const demoDirections = [
 
 router.get('/providers', (req, res) => {
   const hasYandex = !!process.env.YANDEX_API_KEY;
+  const hasTravelpayouts = !!process.env.TRAVELPAYOUTS_API_TOKEN;
+
   res.json({
     providers: [
       { name: 'Наземные маршруты Yandex', mode: hasYandex ? 'live' : 'demo' },
       { name: 'Подсказки городов', mode: hasYandex ? 'live' : 'demo' },
-      { name: 'Авиамаршруты', mode: 'demo' },
+      { name: 'Авиаданные Travelpayouts', mode: hasTravelpayouts ? 'live' : 'demo' },
       { name: 'Ж/д маршруты', mode: 'demo' }
     ]
   });
@@ -68,6 +71,13 @@ router.post('/search', async (req, res) => {
     routes.push(...liveGroundRoutes);
   } catch (err) {
     console.log('Live ground provider unavailable:', err.message);
+  }
+
+  try {
+    const flightRoutes = await getFlightRoutes(from, to);
+    routes.push(...flightRoutes);
+  } catch (err) {
+    console.log('Flight provider unavailable:', err.message);
   }
 
   const demoRoutes = getDemoRoutes(from, to, date);
