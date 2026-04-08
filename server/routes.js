@@ -1,10 +1,11 @@
-import { getRailRoutes } from './providers/railProvider.js';
 import { Router } from 'express';
 import { getDemoRoutes } from './providers/demoProvider.js';
 import { getGroundRoutes, getCitySuggestions } from './providers/groundProvider.js';
 import { getFlightRoutes } from './providers/flightsProvider.js';
+import { getRailRoutes } from './providers/railProvider.js';
 import { calculateBofa } from './services/bofa.js';
 import { normalizeWeights } from './services/normalize.js';
+import { buildIntermodalRoutes } from './services/intermodal.js';
 
 export const router = Router();
 
@@ -24,7 +25,8 @@ router.get('/providers', (req, res) => {
       { name: 'Наземные маршруты Yandex', mode: hasYandex ? 'live' : 'demo' },
       { name: 'Подсказки городов', mode: hasYandex ? 'live' : 'demo' },
       { name: 'Авиаданные Travelpayouts', mode: hasTravelpayouts ? 'live' : 'demo' },
-      { name: 'Ж/д маршруты Tutu', mode: 'live' }
+      { name: 'Ж/д маршруты Tutu', mode: 'live' },
+      { name: 'Интермодальные сценарии', mode: 'live' }
     ]
   });
 });
@@ -80,12 +82,28 @@ router.post('/search', async (req, res) => {
   } catch (err) {
     console.log('Flight provider unavailable:', err.message);
   }
+
   try {
     const railRoutes = await getRailRoutes(from, to, access);
     routes.push(...railRoutes);
   } catch (err) {
     console.log('Rail provider unavailable:', err.message);
   }
+
+  try {
+    const intermodalRoutes = await buildIntermodalRoutes({
+      from,
+      to,
+      access,
+      getRailRoutes,
+      getFlightRoutes,
+      getGroundRoutes
+    });
+    routes.push(...intermodalRoutes);
+  } catch (err) {
+    console.log('Intermodal provider unavailable:', err.message);
+  }
+
   const demoRoutes = getDemoRoutes(from, to, date);
   routes.push(...demoRoutes);
 
