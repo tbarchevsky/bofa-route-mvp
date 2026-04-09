@@ -62,3 +62,46 @@ export function calculateBofa(routes, weights, method = 'numeric') {
     .sort((a, b) => b.totalScore - a.totalScore)
     .map((route, idx) => ({ ...route, rank: idx + 1 }));
 }
+
+export function findMaxWinningPrice(theoreticalRoute, otherRoutes, weights, method = 'numeric') {
+  if (!theoreticalRoute || !otherRoutes?.length) return null;
+
+  const cleanOthers = otherRoutes.filter(Boolean);
+  if (!cleanOthers.length) return null;
+
+  let low = 0;
+  let high = Math.max(
+    50000,
+    Number(theoreticalRoute.totalCostRub || 0) * 3,
+    ...cleanOthers.map(r => Number(r.totalCostRub || 0) * 3)
+  );
+
+  let answer = null;
+
+  for (let i = 0; i < 22; i++) {
+    const mid = Math.round((low + high) / 2);
+
+    const candidate = {
+      ...theoreticalRoute,
+      totalCostRub: mid
+    };
+
+    const ranked = calculateBofa([...cleanOthers, candidate], weights, method);
+    const best = ranked[0];
+
+    const candidateIsBest =
+      best &&
+      best.source === candidate.source &&
+      best.title === candidate.title &&
+      JSON.stringify(best.transportChain || []) === JSON.stringify(candidate.transportChain || []);
+
+    if (candidateIsBest) {
+      answer = mid;
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  return answer;
+}

@@ -1,0 +1,2727 @@
+{
+  "suggest:{\"query\":\"Каза\"}": {
+    "value": [
+      {
+        "title": "Казань",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775681010614
+  },
+  "suggest:{\"query\":\"Казань\"}": {
+    "value": [
+      {
+        "title": "Казань",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775681011050
+  },
+  "route:{\"from\":\"Москва\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 846.9,
+        "totalTimeHours": 12.1,
+        "totalCostRub": 5505,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Москва → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 803.8,
+        "totalTimeHours": 9.5,
+        "totalCostRub": 2090,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 832.5,
+        "totalTimeHours": 13.4,
+        "totalCostRub": 1748,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 717.7,
+        "totalTimeHours": 2.3,
+        "totalCostRub": 6730,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775683715587
+  },
+  "route:{\"from\":\"Сочи\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1785.5,
+        "totalTimeHours": 25.5,
+        "totalCostRub": 11606,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Сочи → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1694.7,
+        "totalTimeHours": 19.9,
+        "totalCostRub": 4406,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1755.2,
+        "totalTimeHours": 28.3,
+        "totalCostRub": 3686,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1513.1,
+        "totalTimeHours": 3.5,
+        "totalCostRub": 10309,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775683716817
+  },
+  "route:{\"from\":\"Екатеринбург\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 846.8,
+        "totalTimeHours": 12.1,
+        "totalCostRub": 5504,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Екатеринбург → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 803.8,
+        "totalTimeHours": 9.5,
+        "totalCostRub": 2090,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 832.5,
+        "totalTimeHours": 13.4,
+        "totalCostRub": 1748,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 717.7,
+        "totalTimeHours": 2.3,
+        "totalCostRub": 6729,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775683718386
+  },
+  "route:{\"from\":\"Новосибирск\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2497.4,
+        "totalTimeHours": 35.7,
+        "totalCostRub": 16233,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Новосибирск → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2370.4,
+        "totalTimeHours": 27.9,
+        "totalCostRub": 6163,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2455,
+        "totalTimeHours": 39.6,
+        "totalCostRub": 5156,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2116.4,
+        "totalTimeHours": 4.5,
+        "totalCostRub": 13024,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775683719563
+  },
+  "route:{\"from\":\"Минеральные Воды\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1600.1,
+        "totalTimeHours": 22.9,
+        "totalCostRub": 10400,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Минеральные Воды → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1518.7,
+        "totalTimeHours": 17.9,
+        "totalCostRub": 3949,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1572.9,
+        "totalTimeHours": 25.4,
+        "totalCostRub": 3303,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1356,
+        "totalTimeHours": 3.3,
+        "totalCostRub": 9602,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775683720490
+  },
+  "suggest:{\"query\":\"Ка\"}": {
+    "value": [
+      {
+        "title": "Казань",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      },
+      {
+        "title": "Екатеринбург",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      },
+      {
+        "title": "Калининград",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727147765
+  },
+  "suggest:{\"query\":\"Кал\"}": {
+    "value": [
+      {
+        "title": "Калининград",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727148171
+  },
+  "suggest:{\"query\":\"Калинингр\"}": {
+    "value": [
+      {
+        "title": "Калининград",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727149622
+  },
+  "suggest:{\"query\":\"Калинингра\"}": {
+    "value": [
+      {
+        "title": "Калининград",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727149974
+  },
+  "suggest:{\"query\":\"Калининград\"}": {
+    "value": [
+      {
+        "title": "Калининград",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727150323
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 977.2,
+        "totalTimeHours": 14,
+        "totalCostRub": 6352,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 828.2,
+        "totalTimeHours": 2.5,
+        "totalCostRub": 7227,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729852594
+  },
+  "route:{\"from\":\"Москва\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1288.3,
+        "totalTimeHours": 18.4,
+        "totalCostRub": 8374,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Москва → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1091.8,
+        "totalTimeHours": 2.9,
+        "totalCostRub": 8413,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729854108
+  },
+  "route:{\"from\":\"Сочи\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2192.8,
+        "totalTimeHours": 31.3,
+        "totalCostRub": 14253,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Сочи → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1858.3,
+        "totalTimeHours": 4.1,
+        "totalCostRub": 11862,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729855082
+  },
+  "route:{\"from\":\"Казань\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2132.2,
+        "totalTimeHours": 30.5,
+        "totalCostRub": 13859,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Казань → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1807,
+        "totalTimeHours": 4,
+        "totalCostRub": 11631,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729856059
+  },
+  "route:{\"from\":\"Екатеринбург\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2933.4,
+        "totalTimeHours": 41.9,
+        "totalCostRub": 19067,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Екатеринбург → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2485.9,
+        "totalTimeHours": 5,
+        "totalCostRub": 14687,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729856760
+  },
+  "route:{\"from\":\"Новосибирск\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 4558.1,
+        "totalTimeHours": 65.1,
+        "totalCostRub": 29628,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Новосибирск → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 3862.8,
+        "totalTimeHours": 7.1,
+        "totalCostRub": 20883,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729857457
+  },
+  "route:{\"from\":\"Минеральные Воды\",\"to\":\"Калининград\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2358,
+        "totalTimeHours": 33.7,
+        "totalCostRub": 15327,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Минеральные Воды → Калининград."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1998.3,
+        "totalTimeHours": 4.3,
+        "totalCostRub": 12492,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775729858421
+  },
+  "suggest:{\"query\":\"да\"}": {
+    "value": [
+      {
+        "title": "Краснодар",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775727210090
+  },
+  "suggest:{\"query\":\"даг\"}": {
+    "value": [
+      {
+        "title": "Туркменистан, Балканабат",
+        "subtitle": "Туркменистан",
+        "kind": "locality"
+      },
+      {
+        "title": "Турция, Мардин, Дерик, Даг",
+        "subtitle": "Дерик, Мардин, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Турция, Айдын, район Кушадасы, Даг",
+        "subtitle": "район Кушадасы, Айдын, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Турция, Синоп, Боябат, Даг",
+        "subtitle": "Боябат, Синоп, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Нигерия, Даг",
+        "subtitle": "Нигерия",
+        "kind": "locality"
+      }
+    ],
+    "expiresAt": 1775727211210
+  },
+  "suggest:{\"query\":\"дагес\"}": {
+    "value": [
+      {
+        "title": "Россия, Республика Дагестан",
+        "subtitle": "Россия",
+        "kind": "province"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Каспийск, СНТ Дагестан",
+        "subtitle": "Каспийск, Республика Дагестан, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Россия, Краснодарский край, Апшеронский район, Нижегородское сельское поселение, хутор Красный Дагестан",
+        "subtitle": "Нижегородское сельское поселение, Апшеронский район, Краснодарский край, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Азербайджан, Загатала, улица Дагестан",
+        "subtitle": "Загатала, Азербайджан",
+        "kind": "street"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Кумторкалинский район, СНТ Дагестан-2",
+        "subtitle": "Кумторкалинский район, Республика Дагестан, Россия",
+        "kind": "locality"
+      }
+    ],
+    "expiresAt": 1775727211389
+  },
+  "suggest:{\"query\":\"даге\"}": {
+    "value": [
+      {
+        "title": "Туркменистан, Балканабат",
+        "subtitle": "Туркменистан",
+        "kind": "locality"
+      },
+      {
+        "title": "Турция, Мардин, Дерик, Даг",
+        "subtitle": "Дерик, Мардин, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Турция, Айдын, район Кушадасы, Даг",
+        "subtitle": "район Кушадасы, Айдын, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Турция, Синоп, Боябат, Даг",
+        "subtitle": "Боябат, Синоп, Турция",
+        "kind": "district"
+      },
+      {
+        "title": "Нигерия, Даг",
+        "subtitle": "Нигерия",
+        "kind": "locality"
+      }
+    ],
+    "expiresAt": 1775727211404
+  },
+  "suggest:{\"query\":\"дагест\"}": {
+    "value": [
+      {
+        "title": "Россия, Республика Дагестан",
+        "subtitle": "Россия",
+        "kind": "province"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Каспийск, СНТ Дагестан",
+        "subtitle": "Каспийск, Республика Дагестан, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Россия, Краснодарский край, Апшеронский район, Нижегородское сельское поселение, хутор Красный Дагестан",
+        "subtitle": "Нижегородское сельское поселение, Апшеронский район, Краснодарский край, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Азербайджан, Загатала, улица Дагестан",
+        "subtitle": "Загатала, Азербайджан",
+        "kind": "street"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Кумторкалинский район, СНТ Дагестан-2",
+        "subtitle": "Кумторкалинский район, Республика Дагестан, Россия",
+        "kind": "locality"
+      }
+    ],
+    "expiresAt": 1775727211674
+  },
+  "suggest:{\"query\":\"дагестан\"}": {
+    "value": [
+      {
+        "title": "Россия, Республика Дагестан",
+        "subtitle": "Россия",
+        "kind": "province"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Каспийск, СНТ Дагестан",
+        "subtitle": "Каспийск, Республика Дагестан, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Россия, Краснодарский край, Апшеронский район, Нижегородское сельское поселение, хутор Красный Дагестан",
+        "subtitle": "Нижегородское сельское поселение, Апшеронский район, Краснодарский край, Россия",
+        "kind": "locality"
+      },
+      {
+        "title": "Азербайджан, Загатала, улица Дагестан",
+        "subtitle": "Загатала, Азербайджан",
+        "kind": "street"
+      },
+      {
+        "title": "Россия, Республика Дагестан, Кумторкалинский район, СНТ Дагестан-2",
+        "subtitle": "Кумторкалинский район, Республика Дагестан, Россия",
+        "kind": "locality"
+      }
+    ],
+    "expiresAt": 1775727212211
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2588,
+        "totalTimeHours": 37,
+        "totalCostRub": 16822,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Санкт-Петербург → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2456.4,
+        "totalTimeHours": 28.9,
+        "totalCostRub": 6387,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2544.2,
+        "totalTimeHours": 41,
+        "totalCostRub": 5343,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2193.2,
+        "totalTimeHours": 4.6,
+        "totalCostRub": 13370,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729914645
+  },
+  "route:{\"from\":\"Москва\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1848.4,
+        "totalTimeHours": 26.4,
+        "totalCostRub": 12014,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Москва → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1754.4,
+        "totalTimeHours": 20.6,
+        "totalCostRub": 4561,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1817.1,
+        "totalTimeHours": 29.3,
+        "totalCostRub": 3816,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1566.4,
+        "totalTimeHours": 3.6,
+        "totalCostRub": 10549,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729916141
+  },
+  "route:{\"from\":\"Сочи\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 704.4,
+        "totalTimeHours": 10.1,
+        "totalCostRub": 4579,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Краснодарский край, Сочи → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 668.6,
+        "totalTimeHours": 7.9,
+        "totalCostRub": 1738,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 692.5,
+        "totalTimeHours": 11.2,
+        "totalCostRub": 1454,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 597,
+        "totalTimeHours": 2.1,
+        "totalCostRub": 6186,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729916921
+  },
+  "route:{\"from\":\"Казань\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1681.4,
+        "totalTimeHours": 24,
+        "totalCostRub": 10929,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Республика Татарстан (Татарстан), Казань → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1595.9,
+        "totalTimeHours": 18.8,
+        "totalCostRub": 4149,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1652.9,
+        "totalTimeHours": 26.7,
+        "totalCostRub": 3471,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1424.9,
+        "totalTimeHours": 3.4,
+        "totalCostRub": 9912,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729917458
+  },
+  "route:{\"from\":\"Екатеринбург\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2131.2,
+        "totalTimeHours": 30.4,
+        "totalCostRub": 13853,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Свердловская область, Екатеринбург → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2022.8,
+        "totalTimeHours": 23.8,
+        "totalCostRub": 5259,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2095,
+        "totalTimeHours": 33.8,
+        "totalCostRub": 4400,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1806.1,
+        "totalTimeHours": 4,
+        "totalCostRub": 11627,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729918374
+  },
+  "route:{\"from\":\"Новосибирск\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 3410.4,
+        "totalTimeHours": 48.7,
+        "totalCostRub": 22168,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Новосибирск → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 3237,
+        "totalTimeHours": 38.1,
+        "totalCostRub": 8416,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 3352.6,
+        "totalTimeHours": 54.1,
+        "totalCostRub": 7041,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2890.2,
+        "totalTimeHours": 5.6,
+        "totalCostRub": 16506,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729919155
+  },
+  "route:{\"from\":\"Минеральные Воды\",\"to\":\"Россия, Республика Дагестан\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "live-car-route",
+        "title": "Автомобильный маршрут (live геокодинг)",
+        "source": "live-yandex",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 403,
+        "totalTimeHours": 5.8,
+        "totalCostRub": 2619,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан на основе live-геокодинга городов: Россия, Ставропольский край, Минеральные Воды → Россия, Республика Дагестан."
+      },
+      {
+        "id": "live-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 382.5,
+        "totalTimeHours": 4.5,
+        "totalCostRub": 994,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала."
+      },
+      {
+        "id": "live-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 396.1,
+        "totalTimeHours": 6.4,
+        "totalCostRub": 832,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала."
+      },
+      {
+        "id": "live-flight-access-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "live-yandex-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 341.5,
+        "totalTimeHours": 1.7,
+        "totalCostRub": 5037,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта."
+      }
+    ],
+    "expiresAt": 1775729919986
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2272.4,
+        "totalTimeHours": 32.5,
+        "totalCostRub": 14771,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2156.9,
+        "totalTimeHours": 25.4,
+        "totalCostRub": 5608,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2233.9,
+        "totalTimeHours": 36,
+        "totalCostRub": 4691,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1925.8,
+        "totalTimeHours": 4.2,
+        "totalCostRub": 12166,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730319607
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Москва\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 748.4,
+        "totalTimeHours": 10.7,
+        "totalCostRub": 4864,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Москва."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 710.3,
+        "totalTimeHours": 8.4,
+        "totalCostRub": 1847,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 735.7,
+        "totalTimeHours": 11.9,
+        "totalCostRub": 1545,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 634.2,
+        "totalTimeHours": 2.2,
+        "totalCostRub": 6354,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730320636
+  },
+  "route:{\"from\":\"Москва\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1606.6,
+        "totalTimeHours": 23,
+        "totalCostRub": 10443,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Москва → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1525,
+        "totalTimeHours": 17.9,
+        "totalCostRub": 3965,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1579.4,
+        "totalTimeHours": 25.5,
+        "totalCostRub": 3317,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1361.6,
+        "totalTimeHours": 3.3,
+        "totalCostRub": 9627,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730321092
+  },
+  "route:{\"from\":\"Казань\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1785.5,
+        "totalTimeHours": 25.5,
+        "totalCostRub": 11606,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Казань → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1694.7,
+        "totalTimeHours": 19.9,
+        "totalCostRub": 4406,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1755.2,
+        "totalTimeHours": 28.3,
+        "totalCostRub": 3686,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1513.1,
+        "totalTimeHours": 3.5,
+        "totalCostRub": 10309,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730322035
+  },
+  "route:{\"from\":\"Екатеринбург\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2450.6,
+        "totalTimeHours": 35,
+        "totalCostRub": 15929,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Екатеринбург → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2326,
+        "totalTimeHours": 27.4,
+        "totalCostRub": 6048,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2409.1,
+        "totalTimeHours": 38.9,
+        "totalCostRub": 5059,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2076.8,
+        "totalTimeHours": 4.4,
+        "totalCostRub": 12845,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730323001
+  },
+  "route:{\"from\":\"Новосибирск\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 3913.3,
+        "totalTimeHours": 55.9,
+        "totalCostRub": 25437,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Новосибирск → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 3714.4,
+        "totalTimeHours": 43.7,
+        "totalCostRub": 9657,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 3847,
+        "totalTimeHours": 62,
+        "totalCostRub": 8079,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 3316.4,
+        "totalTimeHours": 6.3,
+        "totalCostRub": 18424,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730323691
+  },
+  "route:{\"from\":\"Минеральные Воды\",\"to\":\"Сочи\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 333.1,
+        "totalTimeHours": 4.8,
+        "totalCostRub": 2165,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Минеральные Воды → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 316.1,
+        "totalTimeHours": 3.7,
+        "totalCostRub": 822,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 327.4,
+        "totalTimeHours": 5.3,
+        "totalCostRub": 688,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 282.3,
+        "totalTimeHours": 1.6,
+        "totalCostRub": 4770,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730324449
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Казань\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1413.5,
+        "totalTimeHours": 20.2,
+        "totalCostRub": 9188,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1341.6,
+        "totalTimeHours": 15.8,
+        "totalCostRub": 3488,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1389.5,
+        "totalTimeHours": 22.4,
+        "totalCostRub": 2918,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1197.9,
+        "totalTimeHours": 3,
+        "totalCostRub": 8890,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730325939
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Екатеринбург\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2103,
+        "totalTimeHours": 30,
+        "totalCostRub": 13670,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Екатеринбург."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1996.1,
+        "totalTimeHours": 23.5,
+        "totalCostRub": 5190,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2067.4,
+        "totalTimeHours": 33.3,
+        "totalCostRub": 4342,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1782.2,
+        "totalTimeHours": 3.9,
+        "totalCostRub": 11520,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730330301
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Новосибирск\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 3666.2,
+        "totalTimeHours": 52.4,
+        "totalCostRub": 23830,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Новосибирск."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 3479.8,
+        "totalTimeHours": 40.9,
+        "totalCostRub": 9047,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 3604,
+        "totalTimeHours": 58.1,
+        "totalCostRub": 7568,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 3106.9,
+        "totalTimeHours": 6,
+        "totalCostRub": 17481,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730335541
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Минеральные Воды\",\"access\":{}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2299.3,
+        "totalTimeHours": 32.8,
+        "totalCostRub": 14945,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Минеральные Воды."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2182.3,
+        "totalTimeHours": 25.7,
+        "totalCostRub": 5674,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2260.3,
+        "totalTimeHours": 36.5,
+        "totalCostRub": 4747,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1948.5,
+        "totalTimeHours": 4.2,
+        "totalCostRub": 12268,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775730340219
+  },
+  "suggest:{\"query\":\"Сухум\"}": {
+    "value": [
+      {
+        "title": "Сухум",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775737421315
+  },
+  "suggest:{\"query\":\"Со\"}": {
+    "value": [
+      {
+        "title": "Сочи",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775737423203
+  },
+  "suggest:{\"query\":\"Сочи\"}": {
+    "value": [
+      {
+        "title": "Сочи",
+        "subtitle": "Локальный словарь",
+        "kind": "local"
+      }
+    ],
+    "expiresAt": 1775737423691
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2272.4,
+        "totalTimeHours": 32.5,
+        "totalCostRub": 14771,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2156.9,
+        "totalTimeHours": 25.4,
+        "totalCostRub": 5608,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2233.9,
+        "totalTimeHours": 36,
+        "totalCostRub": 4691,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1925.8,
+        "totalTimeHours": 4.2,
+        "totalCostRub": 12166,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740125476
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Москва\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 748.4,
+        "totalTimeHours": 10.7,
+        "totalCostRub": 4864,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Москва."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 710.3,
+        "totalTimeHours": 8.4,
+        "totalCostRub": 1847,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 735.7,
+        "totalTimeHours": 11.9,
+        "totalCostRub": 1545,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 634.2,
+        "totalTimeHours": 2.2,
+        "totalCostRub": 6354,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740126479
+  },
+  "route:{\"from\":\"Москва\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1606.6,
+        "totalTimeHours": 23,
+        "totalCostRub": 10443,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Москва → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1525,
+        "totalTimeHours": 17.9,
+        "totalCostRub": 3965,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1579.4,
+        "totalTimeHours": 25.5,
+        "totalCostRub": 3317,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1361.6,
+        "totalTimeHours": 3.3,
+        "totalCostRub": 9627,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740126711
+  },
+  "route:{\"from\":\"Казань\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1785.5,
+        "totalTimeHours": 25.5,
+        "totalCostRub": 11606,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Казань → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1694.7,
+        "totalTimeHours": 19.9,
+        "totalCostRub": 4406,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1755.2,
+        "totalTimeHours": 28.3,
+        "totalCostRub": 3686,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1513.1,
+        "totalTimeHours": 3.5,
+        "totalCostRub": 10309,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740127463
+  },
+  "route:{\"from\":\"Екатеринбург\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2450.6,
+        "totalTimeHours": 35,
+        "totalCostRub": 15929,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Екатеринбург → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2326,
+        "totalTimeHours": 27.4,
+        "totalCostRub": 6048,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2409.1,
+        "totalTimeHours": 38.9,
+        "totalCostRub": 5059,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 2076.8,
+        "totalTimeHours": 4.4,
+        "totalCostRub": 12845,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740128141
+  },
+  "route:{\"from\":\"Новосибирск\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 3913.3,
+        "totalTimeHours": 55.9,
+        "totalCostRub": 25437,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Новосибирск → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 3714.4,
+        "totalTimeHours": 43.7,
+        "totalCostRub": 9657,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 3847,
+        "totalTimeHours": 62,
+        "totalCostRub": 8079,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 3316.4,
+        "totalTimeHours": 6.3,
+        "totalCostRub": 18424,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740128859
+  },
+  "route:{\"from\":\"Минеральные Воды\",\"to\":\"Сочи\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 333.1,
+        "totalTimeHours": 4.8,
+        "totalCostRub": 2165,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Минеральные Воды → Сочи."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 316.1,
+        "totalTimeHours": 3.7,
+        "totalCostRub": 822,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 327.4,
+        "totalTimeHours": 5.3,
+        "totalCostRub": 688,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 282.3,
+        "totalTimeHours": 1.6,
+        "totalCostRub": 4770,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740129553
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Казань\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 1413.5,
+        "totalTimeHours": 20.2,
+        "totalCostRub": 9188,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Казань."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1341.6,
+        "totalTimeHours": 15.8,
+        "totalCostRub": 3488,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 1389.5,
+        "totalTimeHours": 22.4,
+        "totalCostRub": 2918,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1197.9,
+        "totalTimeHours": 3,
+        "totalCostRub": 8890,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740131023
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Екатеринбург\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2103,
+        "totalTimeHours": 30,
+        "totalCostRub": 13670,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Екатеринбург."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 1996.1,
+        "totalTimeHours": 23.5,
+        "totalCostRub": 5190,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2067.4,
+        "totalTimeHours": 33.3,
+        "totalCostRub": 4342,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1782.2,
+        "totalTimeHours": 3.9,
+        "totalCostRub": 11520,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740134824
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Новосибирск\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 3666.2,
+        "totalTimeHours": 52.4,
+        "totalCostRub": 23830,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Новосибирск."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 3479.8,
+        "totalTimeHours": 40.9,
+        "totalCostRub": 9047,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 3604,
+        "totalTimeHours": 58.1,
+        "totalCostRub": 7568,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 3106.9,
+        "totalTimeHours": 6,
+        "totalCostRub": 17481,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740139108
+  },
+  "route:{\"from\":\"Санкт-Петербург\",\"to\":\"Минеральные Воды\",\"access\":{\"airportAccessMinutes\":60,\"airportInsideMinutes\":90,\"stationAccessMinutes\":40,\"stationInsideMinutes\":30}}": {
+    "value": [
+      {
+        "id": "local-car-route",
+        "title": "Автомобильный маршрут (локальный)",
+        "source": "local-dictionary",
+        "transportChain": [
+          "car"
+        ],
+        "totalDistanceKm": 2299.3,
+        "totalTimeHours": 32.8,
+        "totalCostRub": 14945,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Маршрут рассчитан локально по словарю городов: Санкт-Петербург → Минеральные Воды."
+      },
+      {
+        "id": "local-rail-like-route",
+        "title": "Маршрут через вокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "train"
+        ],
+        "totalDistanceKm": 2182.3,
+        "totalTimeHours": 25.7,
+        "totalCostRub": 5674,
+        "transfers": 0,
+        "safetyLabel": "Высокая",
+        "safetyScore": 4,
+        "notes": "Локальный эвристический ж/д-вариант на основе словаря городов."
+      },
+      {
+        "id": "local-bus-like-route",
+        "title": "Маршрут через автовокзал",
+        "source": "local-heuristic",
+        "transportChain": [
+          "bus"
+        ],
+        "totalDistanceKm": 2260.3,
+        "totalTimeHours": 36.5,
+        "totalCostRub": 4747,
+        "transfers": 0,
+        "safetyLabel": "Средняя",
+        "safetyScore": 3,
+        "notes": "Локальный эвристический автобусный вариант на основе словаря городов."
+      },
+      {
+        "id": "local-flight-like-route",
+        "title": "Подъезд к аэропорту + перелётная логика",
+        "source": "local-heuristic",
+        "transportChain": [
+          "plane"
+        ],
+        "totalDistanceKm": 1948.5,
+        "totalTimeHours": 4.2,
+        "totalCostRub": 12268,
+        "transfers": 0,
+        "safetyLabel": "Очень высокая",
+        "safetyScore": 5,
+        "notes": "Локальный эвристический авиамаршрут на основе словаря городов."
+      }
+    ],
+    "expiresAt": 1775740143650
+  }
+}

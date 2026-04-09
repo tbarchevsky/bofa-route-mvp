@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Санкт-Петербург",
+    "aliases": ["спб", "питер", "санкт петербург", "saint petersburg", "st petersburg"],
+    "lat": 59.9386,
+    "lon": 30.3141
+  },
+  {
+    "title": "Москва",
+    "aliases": ["мск", "moscow"],
+    "lat": 55.7558,
+    "lon": 37.6176
+  },
+  {
+    "title": "Казань",
+    "aliases": ["kazan"],
+    "lat": 55.7961,
+    "lon": 49.1064
+  },
+  {
+    "title": "Сочи",
+    "aliases": ["sochi"],
+    "lat": 43.5855,
+    "lon": 39.7231
+  },
+  {
+    "title": "Екатеринбург",
+    "aliases": ["екб", "yekaterinburg", "ekaterinburg"],
+    "lat": 56.8389,
+    "lon": 60.6057
+  },
+  {
+    "title": "Новосибирск",
+    "aliases": ["novosibirsk"],
+    "lat": 55.0084,
+    "lon": 82.9357
+  },
+  {
+    "title": "Минеральные Воды",
+    "aliases": ["минводы", "мин воды", "mineralnye vody", "minvody"],
+    "lat": 44.2087,
+    "lon": 43.1383
+  },
+  {
+    "title": "Калининград",
+    "aliases": ["kaliningrad"],
+    "lat": 54.7104,
+    "lon": 20.4522
+  },
+  {
+    "title": "Самара",
+    "aliases": ["samara"],
+    "lat": 53.1959,
+    "lon": 50.1002
+  },
+  {
+    "title": "Уфа",
+    "aliases": ["ufa"],
+    "lat": 54.7388,
+    "lon": 55.9721
+  },
+  {
+    "title": "Тюмень",
+    "aliases": ["tyumen", "tyumenj"],
+    "lat": 57.1530,
+    "lon": 65.5343
+  },
+  {
+    "title": "Краснодар",
+    "aliases": ["krasnodar"],
+    "lat": 45.0355,
+    "lon": 38.9753
+  },
+  {
+    "title": "Сухум",
+    "aliases": ["сухуми", "sukhum", "sukhumi"],
+    "lat": 43.0015,
+    "lon": 41.0234
+  }
+]

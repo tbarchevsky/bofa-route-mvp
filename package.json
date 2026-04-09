@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "node server/index.js"
+    "start": "node --dns-result-order=ipv4first server/index.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -13,6 +13,11 @@ async function geocodeRaw(query, results = 5) {
   const url = `https://geocode-maps.yandex.ru/v1/?apikey=${YANDEX_API_KEY}&geocode=${q}&lang=ru_RU&format=json&results=${results}`;
 
   const res = await fetch(url);
+
+  if (res.status === 429) {
+    throw new Error('Yandex rate limit 429');
+  }
+
   if (!res.ok) {
     throw new Error(`Geocoder request failed: ${res.status}`);
   }
@@ -63,10 +68,6 @@ function round1(v) {
   return Number(v.toFixed(1));
 }
 
-function accessHours(minutes) {
-  return (Number(minutes) || 0) / 60;
-}
-
 function estimateCarCost(distanceKm) {
   return Math.round(distanceKm * 6.5);
 }
@@ -113,101 +114,110 @@ function getTransportRules(from, to) {
 export async function getCitySuggestions(query) {
   if (!query || query.trim().length < 2) return [];
 
-  const data = await geocodeRaw(query, 5);
-  const members = data?.response?.GeoObjectCollection?.featureMember || [];
+  try {
+    const data = await geocodeRaw(query, 5);
+    const members = data?.response?.GeoObjectCollection?.featureMember || [];
 
-  return members.map(item => {
-    const geo = item?.GeoObject;
-    const meta = geo?.metaDataProperty?.GeocoderMetaData;
-    return {
-      title: meta?.Address?.formatted || geo?.name || '',
-      subtitle: geo?.description || '',
-      kind: meta?.kind || 'other'
-    };
-  });
+    return members.map(item => {
+      const geo = item?.GeoObject;
+      const meta = geo?.metaDataProperty?.GeocoderMetaData;
+      return {
+        title: meta?.Address?.formatted || geo?.name || '',
+        subtitle: geo?.description || '',
+        kind: meta?.kind || 'other'
+      };
+    });
+  } catch (err) {
+    if (String(err.message).includes('429')) {
+      return [];
+    }
+    throw err;
+  }
 }
 
-export async function getGroundRoutes(from, to, options = {}) {
-  const fromCoords = await geocodeCity(from);
-  const toCoords = await geocodeCity(to);
+export async function getGroundRoutes(from, to) {
+  try {
+    const fromCoords = await geocodeCity(from);
+    const toCoords = await geocodeCity(to);
 
-  const straightKm = haversineKm(fromCoords, toCoords);
+    const straightKm = haversineKm(fromCoords, toCoords);
 
-  const airportAccess = accessHours(options.airportAccessMinutes);
-  const airportInside = accessHours(options.airportInsideMinutes);
-  const stationAccess = accessHours(options.stationAccessMinutes);
-  const stationInside = accessHours(options.stationInsideMinutes);
+    const carBase = buildBase(straightKm, 70, 1.18);
+    const railBase = buildBase(straightKm, 85, 1.12);
+    const busBase = buildBase(straightKm, 62, 1.16);
 
-  const carBase = buildBase(straightKm, 70, 1.18);
-  const railBase = buildBase(straightKm, 85, 1.12);
-  const busBase = buildBase(straightKm, 62, 1.16);
+    const rules = getTransportRules(from, to);
+    const routes = [];
 
-  const rules = getTransportRules(from, to);
-  const routes = [];
+    if (rules.allowCar) {
+      routes.push({
+        id: 'live-car-route',
+        title: 'Автомобильный маршрут (live геокодинг)',
+        source: 'live-yandex',
+        transportChain: ['car'],
+        totalDistanceKm: round1(carBase.distanceKm),
+        totalTimeHours: round1(carBase.timeHours),
+        totalCostRub: estimateCarCost(carBase.distanceKm),
+        transfers: 0,
+        safetyLabel: 'Средняя',
+        safetyScore: 3,
+        notes: `Маршрут рассчитан на основе live-геокодинга городов: ${fromCoords.address} → ${toCoords.address}.`
+      });
+    }
 
-  if (rules.allowCar) {
-    routes.push({
-      id: 'live-car-route',
-      title: 'Автомобильный маршрут (live геокодинг)',
-      source: 'live-yandex',
-      transportChain: ['car'],
-      totalDistanceKm: round1(carBase.distanceKm),
-      totalTimeHours: round1(carBase.timeHours),
-      totalCostRub: estimateCarCost(carBase.distanceKm),
-      transfers: 0,
-      safetyLabel: 'Средняя',
-      safetyScore: 3,
-      notes: `Маршрут рассчитан на основе live-геокодинга городов: ${fromCoords.address} → ${toCoords.address}.`
-    });
+    if (rules.allowTrain) {
+      routes.push({
+        id: 'live-rail-like-route',
+        title: 'Маршрут через вокзал',
+        source: 'live-yandex-heuristic',
+        transportChain: ['train'],
+        totalDistanceKm: round1(railBase.distanceKm),
+        totalTimeHours: round1(railBase.timeHours),
+        totalCostRub: estimateRailCost(railBase.distanceKm),
+        transfers: 0,
+        safetyLabel: 'Высокая',
+        safetyScore: 4,
+        notes: 'Эвристический live-вариант: базовое ж/д-плечо без учёта пользовательского времени до вокзала.'
+      });
+    }
+
+    if (rules.allowBus) {
+      routes.push({
+        id: 'live-bus-like-route',
+        title: 'Маршрут через автовокзал',
+        source: 'live-yandex-heuristic',
+        transportChain: ['bus'],
+        totalDistanceKm: round1(busBase.distanceKm),
+        totalTimeHours: round1(busBase.timeHours),
+        totalCostRub: estimateBusCost(busBase.distanceKm),
+        transfers: 0,
+        safetyLabel: 'Средняя',
+        safetyScore: 3,
+        notes: 'Эвристический live-вариант: базовое автобусное плечо без учёта пользовательского времени до автовокзала.'
+      });
+    }
+
+    if (rules.allowPlaneHeuristic) {
+      routes.push({
+        id: 'live-flight-access-route',
+        title: 'Подъезд к аэропорту + перелётная логика',
+        source: 'live-yandex-heuristic',
+        transportChain: ['plane'],
+        totalDistanceKm: round1(straightKm),
+        totalTimeHours: round1((straightKm / 650) + 1.2),
+        totalCostRub: Math.round(straightKm * 4.5 + 3500),
+        transfers: 0,
+        safetyLabel: 'Очень высокая',
+        safetyScore: 5,
+        notes: 'Эвристический live-вариант: базовое авиаплечо без учёта пользовательского времени до аэропорта.'
+      });
+    }
+
+    return routes;
+  } catch (err) {
+    if (String(err.message).includes('429')) {
+      return [];
+    }
+    throw err;
   }
-
-  if (rules.allowTrain) {
-    routes.push({
-      id: 'live-rail-like-route',
-      title: 'Маршрут через вокзал',
-      source: 'live-yandex-heuristic',
-      transportChain: ['train'],
-      totalDistanceKm: round1(railBase.distanceKm),
-      totalTimeHours: round1(railBase.timeHours + stationAccess + stationInside),
-      totalCostRub: estimateRailCost(railBase.distanceKm),
-      transfers: 0,
-      safetyLabel: 'Высокая',
-      safetyScore: 4,
-      notes: 'Эвристический live-вариант: учитывает подъезд до вокзала и время в вокзале.'
-    });
-  }
-
-  if (rules.allowBus) {
-    routes.push({
-      id: 'live-bus-like-route',
-      title: 'Маршрут через автовокзал',
-      source: 'live-yandex-heuristic',
-      transportChain: ['bus'],
-      totalDistanceKm: round1(busBase.distanceKm),
-      totalTimeHours: round1(busBase.timeHours + stationAccess + stationInside),
-      totalCostRub: estimateBusCost(busBase.distanceKm),
-      transfers: 0,
-      safetyLabel: 'Средняя',
-      safetyScore: 3,
-      notes: 'Эвристический live-вариант: учитывает подъезд до автовокзала и время в терминале.'
-    });
-  }
-
-  if (rules.allowPlaneHeuristic) {
-    routes.push({
-      id: 'live-flight-access-route',
-      title: 'Подъезд к аэропорту + перелётная логика',
-      source: 'live-yandex-heuristic',
-      transportChain: ['plane'],
-      totalDistanceKm: round1(straightKm),
-      totalTimeHours: round1((straightKm / 650) + airportAccess + airportInside + 1.2),
-      totalCostRub: Math.round(straightKm * 4.5 + 3500),
-      transfers: 0,
-      safetyLabel: 'Очень высокая',
-      safetyScore: 5,
-      notes: 'Эвристический live-вариант: учитывает подъезд до аэропорта и время в аэропорту; это не live-билет, а приближённая модель до подключения flight API.'
-    });
-  }
-
-  return routes;
 }

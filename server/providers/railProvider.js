@@ -60,7 +60,7 @@ function buildTutuUrl(fromStation, toStation) {
   return `https://www.tutu.ru/poezda/rasp_d.php?nnst1=${from}&nnst2=${to}`;
 }
 
-export async function getRailRoutes(from, to, options = {}) {
+export async function getRailRoutes(from, to) {
   const f = normalizeCity(from);
   const t = normalizeCity(to);
 
@@ -80,9 +80,6 @@ export async function getRailRoutes(from, to, options = {}) {
     return [];
   }
 
-  const stationAccessHours = (Number(options.stationAccessMinutes) || 0) / 60;
-  const stationInsideHours = (Number(options.stationInsideMinutes) || 0) / 60;
-
   return [
     {
       id: `rail-${f}-${t}`,
@@ -90,7 +87,7 @@ export async function getRailRoutes(from, to, options = {}) {
       source: 'tutu-schedule',
       transportChain: ['train'],
       totalDistanceKm: 0,
-      totalTimeHours: Number((template.hours + stationAccessHours + stationInsideHours).toFixed(1)),
+      totalTimeHours: Number(template.hours.toFixed(1)),
       totalCostRub: template.price,
       transfers: template.transfers,
       safetyLabel: 'Высокая',
